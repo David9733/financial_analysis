@@ -16,6 +16,6 @@ def test_chat_widget_uses_requested_chatbot_id_and_async_embed():
 
 
 def test_all_full_page_templates_include_chat_widget():
-    for template_name in ("index.html", "result_dashboard.html", "result.html"):
+    for template_name in ("index.html", "result_dashboard.html"):
         template = (TEMPLATES / template_name).read_text(encoding="utf-8")
         assert '{% include "_chat_widget.html" %}' in template

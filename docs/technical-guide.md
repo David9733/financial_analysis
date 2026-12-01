@@ -254,8 +254,7 @@ src/
 ├── stock_visualization.py    # 시장 시각화
 ├── correlation_insight.py    # 히트맵 종합 인사이트
 ├── analysis_prompt.py        # GPT 분석 지침
-├── gpt_analysis.py           # GPT 생성과 검증
-└── exchange_rate_interest_correlation.py  # 환율과 금리 상관 단독 예제 (파이프라인에서 사용하지 않음)
+└── gpt_analysis.py           # GPT 생성과 검증
 
 templates/
 ├── index.html                # 입력 화면과 진행률
