@@ -266,10 +266,13 @@ ROA               = 당기순이익 ÷ (전년과 당년 평균자산) × 100
 
 **2. 주가 : 이동평균선, 볼린저 밴드와 거래량**
 
-<img width="880" alt="삼성전자 주가와 거래량 차트" src="docs/images/samsung_price_volume.png" />
+<img width="880" alt="삼성전자 종가, 이동평균선 및 볼린저 밴드" src="docs/images/samsung_price.png" />
 
 - 종가와 5일, 20일, 60일 이동평균, 볼린저 밴드로 추세와 변동 범위를 함께 확인
-- 거래량의 빨강과 파랑은 시가 대비 종가 방향이며, 실제 매수와 매도 물량이 아님
+
+<img width="880" alt="삼성전자 거래량 추이" src="docs/images/samsung_volume.png" />
+
+- 거래량의 빨강과 파랑은 시가 대비 종가 방향입니다
 
 **3. 투자자 : 최근 10거래일 매수와 매도 거래량 비중**
 
