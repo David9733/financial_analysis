@@ -138,7 +138,7 @@ AI가 만든 결과는 그대로 쓰지 않고, 숫자가 질문에 맞게 나�
 |---|---:|---|
 | 삼성전자 수익률 | −0.34 | 중간 강도, 금리가 오르면 주가가 내리는 경향 |
 | KOSPI 수익률 | −0.34 | 시장 전체도 같은 크기로 반응 |
-| **시장 대비 차이** | **≈ 0** | **노출 약** |
+| **시장 대비 차이** | **\|차이\| < 0.01** | **노출 약** (두 상관 모두 −0.34) |
 
 ```text
 시장 대비 차이 = corr(기업 수익률, 외부 요인 변화) − corr(소속 시장지수 수익률, 외부 요인 변화)
@@ -150,13 +150,13 @@ AI가 만든 결과는 그대로 쓰지 않고, 숫자가 질문에 맞게 나�
 
 ### 2. 1년 성과가 좋아도 충격일 방어력은 달랐다 (질문 3)
 
-원/달러 환율 `+0.3%` 이상 **그리고** 국고채 3년 금리 `+3bp` 이상인 날만 골라 시장 대비 성과를 비교했습니다.
+원/달러 환율 `+0.3%` 이상 **그리고** 국고채 3년 금리 `+3bp` 이상인 날만 골라 시장 대비 성과를 비교했습니다. 조건을 만족한 날은 **19일**입니다.
 
-| 기업 | 1년 수익률 (KOSPI +68.7%) | 조건 충족일 | 시장 대비 평균 차이 | 판정 |
-|---|---:|---:|---:|---|
-| SK하이닉스 | +244.84% | 19일 | −0.01%p | 시장과 유사 |
-| 삼성전자 | +153.28% | 19일 | −0.61%p | 시장보다 더 하락 |
-| 현대자동차 | +40.58% | 19일 | −0.76%p | 시장보다 더 하락 |
+| 기업 | 1년 수익률 (KOSPI +68.7%) | 시장 대비 평균 차이 | 판정 |
+|---|---:|---:|---|
+| SK하이닉스 | +244.84% | −0.01%p | 시장과 유사 |
+| 삼성전자 | +153.28% | −0.61%p | 시장보다 더 하락 |
+| 현대자동차 | +40.58% | −0.76%p | 시장보다 더 하락 |
 
 - 삼성전자는 1년 수익률이 KOSPI보다 높았지만, 원화 약세와 금리 상승이 겹친 날에는 시장보다 약했음
 - 차이가 ±0.1%p 이내면 `시장과 유사`로 판정 (SK하이닉스, 기준을 둔 이유는 트러블슈팅 참고)
@@ -308,7 +308,10 @@ flowchart LR
 - **GPT 숫자 검증**: GPT는 계산된 KPI JSON만 해석하고, 문장 속 숫자와 근거 KPI가 실제 값과 다르면 KPI 기반 문장으로 교체
 - **재현 가능성**: 외부 API를 가짜 응답으로 대체한 테스트 207개, 고정 버전 `requirements.lock`
 
-**분석 산출물**: 화면뿐 아니라 분석에 쓴 데이터와 처리 기록을 파일로 함께 남깁니다.
+- **분석 산출물**: 화면뿐 아니라 분석에 쓴 데이터와 처리 기록을 CSV와 JSON 파일로 함께 남김
+
+<details>
+<summary>분석 산출물 목록 보기</summary>
 
 | 파일 | 내용 |
 |---|---|
@@ -319,6 +322,8 @@ flowchart LR
 | `data_quality_log.csv` | 보간, 단위 보정, 이상치 처리 내역 |
 | `kpi_analysis.json` | 화면과 GPT 해석에 쓰는 KPI와 5축 점수 |
 | `charts/`, `stock_charts/` | 재무, 주가, 매크로 차트 이미지 |
+
+</details>
 
 ---
 
@@ -346,13 +351,15 @@ flowchart LR
 | **NumPy** | 2.2.6 | `np.select`로 업종 판별을 벡터 연산으로 처리, `np.polyfit`으로 산점도 추세선 계산 |
 | **Matplotlib** | 3.10.9 | 주가, 상관 히트맵, 이동상관, 이상치 차트를 서버에서 생성 |
 | **Flask** | 3.1.3 | 분석 파이프라인을 그대로 호출하는 가벼운 웹 서버 |
-| **OpenAI API** | 2.54.0 | 계산된 KPI만 해석, Pydantic 스키마로 근거 KPI 키를 강제 |
+| **Pydantic** | 2.13.5 | GPT 응답을 스키마로 강제해, 근거 KPI 키가 없는 문장을 파싱 단계에서 차단 |
+| **OpenAI API** | 2.54.0 | 계산된 KPI만 문장으로 해석, 실패하면 KPI 기반 문장으로 대체 |
 
 ![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
 ![Pandas](https://img.shields.io/badge/Pandas-150458?style=for-the-badge&logo=pandas&logoColor=white)
 ![NumPy](https://img.shields.io/badge/NumPy-013243?style=for-the-badge&logo=numpy&logoColor=white)
 ![Matplotlib](https://img.shields.io/badge/Matplotlib-11557C?style=for-the-badge)
 ![Flask](https://img.shields.io/badge/Flask-000000?style=for-the-badge&logo=flask&logoColor=white)
+![Pydantic](https://img.shields.io/badge/Pydantic-E92063?style=for-the-badge&logo=pydantic&logoColor=white)
 ![OpenAI](https://img.shields.io/badge/OpenAI_API-412991?style=for-the-badge&logo=openai&logoColor=white)
 
 ---
