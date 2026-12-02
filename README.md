@@ -373,7 +373,6 @@ flowchart LR
 | **Matplotlib** | 3.10.9 | 주가, 상관 히트맵, 이동상관, 이상치 차트를 서버에서 생성 |
 | **Flask** | 3.1.3 | 분석 파이프라인을 그대로 호출하는 가벼운 웹 서버 |
 | **Pydantic** | 2.13.5 | GPT 응답을 스키마로 강제해, 근거 KPI 키가 없는 문장을 파싱 단계에서 차단 |
-| **OpenAI API** | 2.54.0 | 계산된 KPI만 문장으로 해석, 실패하면 KPI 기반 문장으로 대체 |
 
 ![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
 ![Pandas](https://img.shields.io/badge/Pandas-150458?style=for-the-badge&logo=pandas&logoColor=white)
@@ -381,7 +380,6 @@ flowchart LR
 ![Matplotlib](https://img.shields.io/badge/Matplotlib-11557C?style=for-the-badge)
 ![Flask](https://img.shields.io/badge/Flask-000000?style=for-the-badge&logo=flask&logoColor=white)
 ![Pydantic](https://img.shields.io/badge/Pydantic-E92063?style=for-the-badge&logo=pydantic&logoColor=white)
-![OpenAI](https://img.shields.io/badge/OpenAI_API-412991?style=for-the-badge&logo=openai&logoColor=white)
 
 ---
 
@@ -417,19 +415,18 @@ Python 3.10 이상이 필요합니다.
 git clone https://github.com/David9733/financial_analysis.git
 cd financial_analysis
 pip install -r requirements.lock
-cp .env.example .env                  # Windows PowerShell: Copy-Item .env.example .env
-python src/app.py                     # http://127.0.0.1:5000 접속
+cp .env.example .env
+python src/app.py
 
-# 테스트 (네트워크와 API 키 없이 실행)
 python -m unittest discover -s tests
 ```
 
-환경변수 설정 (`.env`에 입력)
+환경변수 설정
 ```
-DART_KEY=your_open_dart_api_key                         # 필수
-PUBLIC_STOCK_API_KEY=your_public_data_portal_api_key    # 없으면 재무분석만
-ECOS_API_KEY=your_bok_ecos_api_key                      # 없으면 환율, 금리 제외
-OPENAI_API_KEY=your_openai_api_key                      # 없으면 KPI 기반 해석
+DART_KEY=your_open_dart_api_key
+PUBLIC_STOCK_API_KEY=your_public_data_portal_api_key
+ECOS_API_KEY=your_bok_ecos_api_key
+OPENAI_API_KEY=your_openai_api_key
 ```
 
 ---
