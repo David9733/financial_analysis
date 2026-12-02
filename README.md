@@ -417,8 +417,6 @@ cd financial_analysis
 pip install -r requirements.lock
 cp .env.example .env
 python src/app.py
-
-python -m unittest discover -s tests
 ```
 
 환경변수 설정
