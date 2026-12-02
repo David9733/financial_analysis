@@ -451,14 +451,14 @@ OPENAI_API_KEY=your_openai_api_key
 
 | 기준 | 값 | 설정 이유 | 근거 |
 |---|---|---|---|
-| 상관 강도 | 0.3 / 0.7 | 널리 쓰는 약함, 중간, 강함 구간을 그대로 사용 | [Ratner (2009)](https://doi.org/10.1057/jt.2009.5), [코드](https://github.com/David9733/financial_analysis/blob/8f321a3/src/correlation_insight.py#L9-L10) |
-| 최소 관측 | 10일 | 1개월 조회에서도 계산 가능하면서 하루 값에 크게 흔들리지 않는 최소 수준 | [Schönbrodt, Perugini (2013)](https://doi.org/10.1016/j.jrp.2013.05.009), [코드](https://github.com/David9733/financial_analysis/blob/8f321a3/src/kpi_analysis.py#L74) |
-| 노출 강도 | 0.15 / 0.30 | 두 상관의 차이는 원래 상관보다 작으므로 중간 기준(0.3)을 강 노출로, 그 절반을 중 노출로 설정 | [Jorion (1990)](https://doi.org/10.1086/296510), [코드](https://github.com/David9733/financial_analysis/blob/8f321a3/src/kpi_analysis.py#L78-L79) |
-| 중립 구간 | ±0.1 | 0 근처 이동상관이 부호만 바뀌어 전환으로 집계되는 것을 방지 | [Cohen (1988)](https://doi.org/10.4324/9780203771587), [코드](https://github.com/David9733/financial_analysis/blob/8f321a3/src/kpi_analysis.py#L77) |
-| 안정성 | 부호 유지율 80% 이상, 전환율 5% 이하 | 대부분의 기간에 같은 방향을 유지하고 방향 전환이 드문 경우만 `안정`으로 보도록 보수적으로 설정 | [Forbes, Rigobon (2002)](https://doi.org/10.1111/0022-1082.00494), [코드](https://github.com/David9733/financial_analysis/blob/8f321a3/src/kpi_analysis.py#L80-L81) |
-| 시나리오 조건 | 환율 +0.3%, 금리 +3bp | 평소의 작은 움직임은 빼고, 원화 약세와 금리 상승이 뚜렷하게 겹친 날만 선택 | 자체 기준, [코드](https://github.com/David9733/financial_analysis/blob/8f321a3/src/kpi_analysis.py#L82-L83) |
-| 시나리오 유사 범위 | ±0.1%p | 이보다 작은 차이는 하루 변동에 묻히는 수준 | 자체 기준, [코드](https://github.com/David9733/financial_analysis/blob/8f321a3/src/kpi_analysis.py#L87) |
-| 표본 수준 | 5일 / 10일 | 상관 최소 관측(10일)과 맞춰, 그 미만은 소수 날짜에 좌우되는 표본으로 표시 | [Schönbrodt, Perugini (2013)](https://doi.org/10.1016/j.jrp.2013.05.009), [코드](https://github.com/David9733/financial_analysis/blob/8f321a3/src/kpi_analysis.py#L84-L85) |
+| 상관 강도 | 0.3 / 0.7 | 널리 쓰는 약함, 중간, 강함 구간을 그대로 사용 | [Ratner (2009)](https://doi.org/10.1057/jt.2009.5) |
+| 최소 관측 | 10일 | 1개월 조회에서도 계산 가능하면서 하루 값에 크게 흔들리지 않는 최소 수준 | [Schönbrodt, Perugini (2013)](https://doi.org/10.1016/j.jrp.2013.05.009) |
+| 노출 강도 | 0.15 / 0.30 | 두 상관의 차이는 원래 상관보다 작으므로 중간 기준(0.3)을 강 노출로, 그 절반을 중 노출로 설정 | [Jorion (1990)](https://doi.org/10.1086/296510) |
+| 중립 구간 | ±0.1 | 0 근처 이동상관이 부호만 바뀌어 전환으로 집계되는 것을 방지 | [Cohen (1988)](https://doi.org/10.4324/9780203771587) |
+| 안정성 | 부호 유지율 80% 이상, 전환율 5% 이하 | 대부분의 기간에 같은 방향을 유지하고 방향 전환이 드문 경우만 `안정`으로 보도록 보수적으로 설정 | [Forbes, Rigobon (2002)](https://doi.org/10.1111/0022-1082.00494) |
+| 시나리오 조건 | 환율 +0.3%, 금리 +3bp | 평소의 작은 움직임은 빼고, 원화 약세와 금리 상승이 뚜렷하게 겹친 날만 선택 | - |
+| 시나리오 유사 범위 | ±0.1%p | 이보다 작은 차이는 하루 변동에 묻히는 수준 | - |
+| 표본 수준 | 5일 / 10일 | 상관 최소 관측(10일)과 맞춰, 그 미만은 소수 날짜에 좌우되는 표본으로 표시 | [Schönbrodt, Perugini (2013)](https://doi.org/10.1016/j.jrp.2013.05.009) |
 
 근거 논문은 각 기준의 개념을 뒷받침하며, 상관 강도를 제외한 구체적인 수치는 이 프로젝트에서 정한 경험적 기준입니다.
 
