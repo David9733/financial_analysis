@@ -312,7 +312,7 @@ ROA               = 당기순이익 ÷ (전년과 당년 평균자산) × 100
 ```mermaid
 flowchart LR
     A[DART<br/>공공데이터포털<br/>ECOS] --> B[거래일 기준<br/>left join]
-    B --> C[결측 보간 최대 10일<br/>보간일은 분석 제외]
+    B --> C[결측 보간<br/>최대 10일<br/>보간일 분석 제외]
     C --> D[단위 오류 보정<br/>IQR 이상치 표시]
     D --> E[KPI JSON]
     E --> F[대시보드, CSV]
