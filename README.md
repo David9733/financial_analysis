@@ -367,7 +367,7 @@ flowchart LR
 
 | 기술 | 버전 | 선택 이유 |
 |------|------|-----------|
-| **Python** | 3.10+ | 수집, 정제, 분석, 웹 서버를 한 언어로 구성 |
+| **Python** | 3.10~3.13 | 수집, 정제, 분석, 웹 서버를 한 언어로 구성 |
 | **Pandas** | 2.3.3 | `merge_asof`로 직전 관측값만 사용해 미래 값 혼입 방지<br>`groupby`, `shift`로 성장률, `rolling().corr()`로 이동상관 계산 |
 | **NumPy** | 2.2.6 | `np.select`로 업종 판별을 벡터 연산으로 처리, `np.polyfit`으로 산점도 추세선 계산 |
 | **Matplotlib** | 3.10.9 | 주가, 상관 히트맵, 이동상관, 이상치 차트를 서버에서 생성 |
@@ -409,7 +409,7 @@ flowchart LR
 
 ### 로컬 실행
 
-Python 3.10 이상이 필요합니다.
+Python 3.10~3.13이 필요합니다.
 
 ```bash
 git clone https://github.com/David9733/financial_analysis.git
