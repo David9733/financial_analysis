@@ -13,7 +13,7 @@
 | **진행&nbsp;기간** | 2026.10 |
 | **프로젝트&nbsp;유형** | 개인 프로젝트 |
 | **핵심&nbsp;기술** | Python, Pandas, NumPy, Matplotlib, Flask |
-| **데이터** | Open DART 재무제표, 공공데이터포털 주가와 지수, 한국은행 ECOS 환율과 금리, 네이버 증권 투자자 동향 |
+| **데이터** | DART 재무제표, 공공데이터포털 주가와 지수, 한국은행 ECOS 환율과 금리, 네이버 증권 투자자 동향 |
 | **배포&nbsp;링크** | [바로가기](https://financial-analysis-2026.vercel.app/) |
 
 ---
