@@ -481,5 +481,5 @@ OPENAI_API_KEY=your_openai_api_key
 
 </details>
 
-- [분석 방법론 상세](docs/analysis-methodology.md) : KPI 계산식, 점수 기준점 전체, 결측과 이상치 기준
+- [분석 방법론 상세](docs/analysis-methodology.md)
 - [발표 자료와 대본](docs/presentation/)
